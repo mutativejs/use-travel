@@ -15,7 +15,7 @@
     "./package.json": "./package.json",
     ".": {
       "require": {
-        "types": "./dist/index.d.ts",
+        "types": "./dist/index.d.cts",
         "default": "./dist/index.cjs"
       },
       "default": {
@@ -38,11 +38,11 @@
   },
   "scripts": {
     "test": "pnpm run test:types && vitest run",
-    "test:package": "node test/package-exports-smoke.js",
+    "test:package": "node test/package-exports-smoke.js && tsc --noEmit --strict --module node16 test/package-cjs-smoke.cts",
     "test:types": "tsc -p tsconfig.typecheck.json",
     "test:coverage": "pnpm run test:types && vitest run --coverage && coveralls < coverage/lcov.info",
     "clean": "rimraf dist",
-    "build": "pnpm run clean && pnpm run test:types && tsc --skipLibCheck && pnpm run build:prod && rimraf dist/index.js",
+    "build": "pnpm run clean && pnpm run test:types && tsc --skipLibCheck && node -e \"require('node:fs').copyFileSync('src/index.d.cts', 'dist/index.d.cts')\" && pnpm run build:prod && rimraf dist/index.js",
     "build:prod": "NODE_ENV=production rollup --config --bundleConfigAsCjs",
     "build:doc": "typedoc --plugin typedoc-plugin-markdown --gitRevision main --out docs src/index.ts",
     "commit": "pnpm exec git-cz"
