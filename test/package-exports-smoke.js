@@ -42,6 +42,7 @@ const artifacts = [
   manifest.main,
   manifest.module,
   manifest.types,
+  manifest.exports['.'].require.types,
   './dist/index.umd.js',
 ];
 
@@ -51,7 +52,8 @@ for (const artifact of artifacts) {
 
 assert.equal(manifest.exports['.'].require.default, manifest.main);
 assert.equal(manifest.exports['.'].default.default, manifest.module);
-assert.equal(manifest.exports['.'].require.types, manifest.types);
+assert.equal(manifest.exports['.'].require.types, './dist/index.d.cts');
+assert.equal(manifest.exports['.'].default.types, manifest.types);
 
 const cjs = require('../dist/index.cjs');
 const esm = await import('../dist/index.esm.js?package-smoke=1');
