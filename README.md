@@ -422,7 +422,10 @@ export function saveTravels() {
 import { useTravelStore } from 'use-travel';
 import { travels } from './store';
 
-const [state, setState, controls] = useTravelStore(travels);
+export function Counter() {
+  const [state] = useTravelStore(travels);
+  return <output>{state.count}</output>;
+}
 ```
 
 Structural validation is the low-latency default. Select
